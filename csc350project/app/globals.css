@@ -1,0 +1,368 @@
+/* นำเข้าฟอนต์จาก Google Fonts */
+@import url('https://googleapis.com');
+
+/* กำหนดตัวแปร (Variables) สำหรับสีที่ใช้บ่อยทั่วทั้งเว็บไซต์ */
+:root {
+  --primary-color: #ff4757; /* สีแดงหลัก */
+  --text-dark: #2f3542;    /* สีข้อความเข้ม */
+  --text-light: #57606f;   /* สีข้อความจาง */
+  --bg-color: #F5F5DC;     /* สีพื้นหลังเว็บ */
+  --card-bg: #ffffff;      /* สีพื้นหลังการ์ด */
+}
+/* สไตล์ปุ่มปรับแสง */
+body.dark-mode {
+  --bg-color: #1a1a1a;     /* สีพื้นหลังโหมดมืด */
+  --text-dark: #f1f2f6;    /* สีข้อความโหมดมืด */
+  --text-light: #a4b0be;
+  --card-bg: #2d2d2d;      /* สีการ์ดโหมดมืด */
+}
+
+.theme-toggle-btn {
+  background: none;
+  border: 1px solid #666;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: 0.3s;
+}
+
+.theme-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- ส่วนแถบเมนูนำทาง (Navigation Bar) --- */
+.nav-bar {
+  background-color: #333; /* พื้นหลังเมนูสีเทาเข้ม */
+  color: #812424;
+  padding: 10px 0;
+}
+
+.nav-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex; /* จัดวางโลโก้และเมนูแบบแนวนอน */
+  justify-content: space-between; /* แยกโลโก้ไว้ซ้าย เมนูไว้ขวา */
+  align-items: center;
+  padding: 0 20px;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #000000;
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none; /* เอาจุดหน้าลิสต์ออก */
+  display: flex;
+  gap: 20px; /* ระยะห่างระหว่างเมนู */
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link-item {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 50px;
+  display: inline-block;
+  color: white; /* เปลี่ยนสีตัวอักษรเป็นสีขาวเพื่อให้เข้ากับบาร์ดำ */
+  transition: 0.3s;
+}
+
+.nav-link-item:hover {
+  color: #000000; /* เปลี่ยนสีเมื่อเอาเมาส์ชี้ */
+}
+
+/* --- การตั้งค่าพื้นฐานของหน้าเว็บ (General Styles) --- */
+body {
+  font-family: 'Kanit', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6; /* ระยะห่างระหว่างบรรทัดอ่านง่ายขึ้น */
+}
+
+h1 {
+  text-align: center;
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  text-transform: uppercase; /* เปลี่ยนเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+  letter-spacing: 2px; /* เพิ่มระยะห่างตัวอักษร */
+}
+
+/* --- เลย์เอาต์การ์ดรายการ (Card Grid Layout) --- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid; /* ใช้ Grid ในการจัดคอลัมน์ */
+  grid-template-columns: repeat(2, 1fr); /* แบ่งเป็น 2 คอลัมน์เท่ากัน */
+  gap: 30px; /* ระยะห่างระหว่างการ์ดแต่ละใบ */
+  padding: 20px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  border-radius: 15px; /* ขอบมน */
+  overflow: hidden; /* กันเนื้อหาล้นออกจากขอบมน */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05); /* เงาบางๆ */
+  margin-bottom: 30px;
+  display: flex; /* จัดรูปภาพไว้ข้างๆ เนื้อหา */
+  transition: transform 0.3s ease; /* เอฟเฟกต์การเคลื่อนไหว */
+}
+/* --- สไตล์เฉพาะหัวเรื่อง (Title) --- */
+.title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: var(--primary-color); /* ใช้สีแดงหลักของเว็บ */
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* เพิ่มมิติด้วยเงานิดๆ */
+}
+
+/* --- สไตล์เฉพาะเนื้อเรื่อง (Detail) --- */
+.detail-content p:first-child { 
+  /* เจาะจงเฉพาะ <p> ตัวแรกที่เป็นเนื้อเรื่อง */
+  background-color: var(--card-bg); /* ใช้สีพื้นหลังการ์ด */
+  padding: 25px;
+  border-radius: 15px;
+  line-height: 1.8; /* ระยะบรรทัดให้อ่านง่าย */
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); /* เพิ่มเงาด้านในให้ดูบุ๋มลงไป */
+  border-left: 5px solid var(--primary-color); /* ขีดเส้นสีแดงด้านหน้าเนื้อหา */
+  margin-bottom: 20px;
+  text-align: justify; /* จัดตัวหนังสือให้ชิดขอบซ้ายขวาเท่ากัน */
+}
+
+li:hover {
+  transform: translateY(-5px); /* ยกตัวขึ้นเมื่อชี้เมาส์ */
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* ปรับแต่งรูปภาพภายในการ์ด */
+img {
+  width: 250px;
+  height: 350px;
+  object-fit: cover; /* บังคับรูปให้พอดีกรอบโดยไม่เสียสัดส่วน */
+  border-right: 3px solid var(--primary-color); /* เส้นคั่นสีแดงระหว่างรูปกับเนื้อหา */
+}
+
+/* ปุ่ม "อ่านเพิ่มเติม" */
+a {
+  text-decoration: none;
+  color: #ffffff;
+  background-color: var(--primary-color);
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-weight: 400;
+  align-self: flex-start;
+  margin-top: 15px;
+  transition: background 0.2s;
+}
+
+a:hover {
+  background-color: #ff6b81;
+}
+
+/* การแสดงผลบนมือถือ (Responsive) */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr; /* ยุบเหลือ 1 คอลัมน์บนมือถือ */
+  }
+}
+
+/* --- ส่วนของหน้าการจัดอันดับ (Ranking Styles) --- */
+
+.ranking-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.ranking-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+/* การ์ดอันดับแต่ละใบ */
+.rank-item {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+  border: 1px solid #eee;
+}
+
+/* เน้นอันดับ 1 เป็นพิเศษ */
+.rank-item.top-1 {
+  background-color: #fff9db; /* พื้นหลังสีทองอ่อน */
+  border: 2px solid #fab005; /* ขอบสีทอง */
+}
+
+/* ตัวเลขบอกอันดับ */
+.rank-number {
+  font-size: 1.8rem;
+  font-weight: 800;
+  width: 50px;
+  text-align: center;
+}
+
+/* สีตัวเลขตามระดับเหรียญ ทอง/เงิน/ทองแดง */
+.top-1 .rank-number { color: #fab005; }
+.top-2 .rank-number { color: #94a3b8; }
+.top-3 .rank-number { color: #b45309; }
+
+.rank-image {
+  width: 80px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-left: 15px;
+}
+
+.rank-info {
+  flex: 1; /* ให้ข้อมูลขยายกินพื้นที่ที่เหลือ */
+  margin-left: 20px;
+}
+
+.rank-info h3 {
+  margin: 0 0 5px 0;
+}
+
+.rank-likes strong {
+  color: #ff4d4f;
+}
+
+/* ปุ่มดูรายละเอียดในหน้า Ranking */
+.rank-view-btn {
+  background-color: #333;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.3s;
+}
+
+.rank-view-btn:hover {
+  background-color: #ff4d4f;
+}
+
+/* ปุ่ม Like  */
+.btn-like {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: 'Kanit', sans-serif;
+  font-size: 0.9rem;
+  margin-left: 10px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(255, 71, 87, 0.2); /* เงาสีแดงจางๆ */
+  display: inline-flex;
+  align-items: center;
+}
+/* ส่วนของ Banner */
+.hero-banner {
+  width: 100%;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 4px solid #ff4d6d; /* เส้นขอบล่างสีชมพูตามธีม */
+}
+/* สไตล์สำหรับหน้า Register */
+.register-container {
+  padding: 20px;
+  max-width: 400px;
+  margin: 100px auto;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.register-input {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  box-sizing: border-box; /* ป้องกัน input ล้นขอบ */
+}
+
+.register-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.register-button:hover {
+  background-color: #d4380d; /* เพิ่มลูกเล่นตอนเอาเมาส์วาง */
+}
+/* เพิ่มต่อจากเดิมใน globals.css */
+.login-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #1677ff; /* สีน้ำเงินให้ต่างจากปุ่มสมัคร */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.login-button:hover {
+  background-color: #4096ff;
+}
+
+.link-text {
+  margin-top: 15px;
+  display: block;
+  font-size: 14px;
+  color: #666;
+  text-decoration: none;
+}
+/* สไตล์สำหรับปุ่มลบเนื้อเรื่อง */
+.btn-delete-detail {
+    background-color: #ff4d4f;
+    color: white;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin-top: 15px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-delete-detail:hover {
+    background-color: #d4380d;
+    transform: scale(1.05);
+}
+
+.btn-delete-detail:active {
+    transform: scale(0.95);
+}
